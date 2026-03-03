@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Translation Complete</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Translation Complete</h1>
+
+        {% if result.scan_pdf_detected %}
+        <div class="warning-banner">
+            This PDF appears to be scanned (image-based). OCR is not enabled in this version,
+            so no text could be extracted or translated.
+        </div>
+        {% else %}
+        <div class="success-banner">
+            Successfully translated <strong>{{ result.blocks_processed }}</strong> text blocks
+            across <strong>{{ result.pages_processed }}</strong> pages.
+        </div>
+
+        <div class="download-section">
+            <a href="/download/{{ job_id }}" class="download-btn">Download {{ output_filename }}</a>
+            <p class="note">The file will be available for one download only.</p>
+        </div>
+        {% endif %}
+
+        <a href="/" class="back-link">Translate another PDF</a>
+    </div>
+</body>
+</html>

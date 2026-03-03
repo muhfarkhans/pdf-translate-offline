@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline PDF Translator</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Offline PDF Translator</h1>
+        <p class="privacy-banner">All processing happens locally on your machine. No data is sent to the internet.</p>
+
+        {% if error %}
+        <div class="error-banner">{{ error }}</div>
+        {% endif %}
+
+        <form action="/translate" method="post" enctype="multipart/form-data" id="translate-form">
+            <div class="form-group">
+                <label for="file">Upload PDF</label>
+                <input type="file" id="file" name="file" accept=".pdf" required>
+            </div>
+
+            <div class="form-group">
+                <label for="target_lang">Target Language</label>
+                <select id="target_lang" name="target_lang">
+                    <option value="en">English</option>
+                    <option value="id">Indonesian</option>
+                    <option value="ja">Japanese</option>
+                </select>
+            </div>
+
+            <details class="advanced">
+                <summary>Advanced Options</summary>
+                <div class="form-group">
+                    <label for="dpi">DPI (render quality)</label>
+                    <input type="number" id="dpi" name="dpi" value="250" min="72" max="600">
+                </div>
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="debug" name="debug" value="true">
+                    <label for="debug">Debug mode (draw bounding boxes)</label>
+                </div>
+                <div class="form-group">
+                    <label for="model">Translation Model</label>
+                    <select id="model" name="model">
+                        <option value="nllb">NLLB-200 (recommended)</option>
+                        <option value="marian">MarianMT (lighter)</option>
+                    </select>
+                </div>
+            </details>
+
+            <button type="submit" id="submit-btn">Translate</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('translate-form').addEventListener('submit', function() {
+            var btn = document.getElementById('submit-btn');
+            btn.disabled = true;
+            btn.textContent = 'Translating... (this may take a while)';
+        });
+    </script>
+</body>
+</html>
